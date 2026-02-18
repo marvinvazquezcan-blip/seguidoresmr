@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguidores MR</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+h1 {
+    margin-bottom: 15px;
+    color: #1e3a8a;
+}
+
+select, input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #1e3a8a;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0f172a;
+}
+
+.total {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.progress-container {
+    background: #eee;
+    height: 8px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.progress-bar {
+    height: 8px;
+    background: #1e3a8a;
+    width: 0%;
+    border-radius: 5px;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+}
+
+.instagram-btn {
+    background: #E1306C;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Seguidores MR</h1>
+
+    <select id="platform">
+        <option value="Instagram">Instagram</option>
+        <option value="TikTok">TikTok</option>
+        <option value="Facebook">Facebook</option>
+        <option value="YouTube">YouTube</option>
+    </select>
+
+    <input type="number" id="followers" placeholder="Cantidad de seguidores">
+
+    <!-- NUEVO CAMPO -->
+    <input type="text" id="accountLink" placeholder="Link de la cuenta">
+
+    <div class="total" id="total">Total: $0</div>
+
+    <button onclick="calculate()">Calcular</button>
+
+    <button onclick="pay()">Pagar</button>
+
+    <button class="instagram-btn" onclick="instagramWhatsApp()">Comprar seguidores para Instagram</button>
+
+    <button class="whatsapp-btn" onclick="contactWhatsApp()">Hablar por WhatsApp</button>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+</div>
+
+<script>
+function calculate() {
+    let followers = parseInt(document.getElementById("followers").value);
+
+    if (!followers || followers <= 0) {
+        document.getElementById("total").innerText = "Ingresa una cantidad válida";
+        document.getElementById("progress").style.width = "0%";
+        return;
+    }
+
+    let total = (followers / 1000) * 9;
+    total = total.toFixed(2);
+
+    document.getElementById("total").innerText = "Total: $" + total;
+
+    let progress = Math.min((followers / 50000) * 100, 100);
+    document.getElementById("progress").style.width = progress + "%";
+}
+
+function pay() {
+    let platform = document.getElementById("platform").value;
+    let followers = document.getElementById("followers").value;
+    let link = document.getElementById("accountLink").value;
+
+    if (!followers || !link) {
+        alert("Por favor completa todos los campos");
+        return;
+    }
+
+    let total = ((followers / 1000) * 9).toFixed(2);
+
+    let message = 
+        "Hola, acabo de pagar $" + total + 
+        " por " + followers + 
+        " seguidores en " + platform + 
+        ".\nLink de la cuenta: " + link;
+
+    window.location.href = "https://wa.me/14323419865?text=" + encodeURIComponent(message);
+}
+
+function contactWhatsApp() {
+    let link = document.getElementById("accountLink").value;
+
+    let message = "Hola, quiero información.";
+    if (link) {
+        message += "\nLink de mi cuenta: " + link;
+    }
+
+    window.location.href = "https://wa.me/14323419865?text=" + encodeURIComponent(message);
+}
+
+function instagramWhatsApp() {
+    let followers = document.getElementById("followers").value;
+    let link = document.getElementById("accountLink").value;
+
+    if (!followers || !link) {
+        alert("Por favor completa cantidad y link");
+        return;
+    }
+
+    let message = 
+        "Hola, quiero comprar " + followers + 
+        " seguidores para Instagram." +
+        "\nLink de la cuenta: " + link;
+
+    window.location.href = "https://wa.me/14323419865?text=" + encodeURIComponent(message);
+}
+</script>
+
+</body>
+</html>
